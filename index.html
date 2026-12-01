@@ -61,6 +61,8 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--card);borde
 .card .p{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 .card .p strong{font:600 22px "IBM Plex Sans Condensed",Arial,sans-serif}
 #count{color:var(--mute);font-size:14px;margin:0 0 12px}
+.card img{width:100%;height:auto;display:block;border-radius:3px;margin-bottom:6px}
+.banner{width:100%;height:auto;display:block;margin-bottom:24px;border:1px solid var(--line)}
 .note{color:var(--mute);font-size:13px}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:1px solid var(--line);background:var(--card)}
@@ -81,7 +83,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--card);borde
 .contact .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:36px}
 .contact p{color:#c3d0dc}
 .contact form label{display:block;font-size:14px;margin:10px 0 4px}
-.contact input,.contact textarea{background:#fff;color:#1c2630}
+.contact input,.contact textarea{background:#91e4fd;color:#1c2630}
 /* drawer */
 #drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);color:var(--ink);z-index:40;padding:20px;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-6px 0 24px rgba(0,0,0,.3)}
 #drawer.open{transform:none}
@@ -146,6 +148,7 @@ footer{background:#0b1621;color:#9db4c7;padding:26px 0;font-size:14px}
 
 <section id="xidmetler" style="padding-top:0"><div class="wrap">
 <h2>Xidmətlər</h2>
+<img class="banner" src="images/pano.svg" alt="İdarəetmə şkafları">
 <div class="svc">
 <div><h3>Layihələndirmə</h3><p>Texnoloji prosesə uyğun avtomatlaşdırma həllinin seçilməsi və sxemlərin hazırlanması.</p></div>
 <div><h3>Şkafların yığılması</h3><p>İdarəetmə və paylayıcı şkafların yığılması, markalanması və sınaqdan keçirilməsi.</p></div>
@@ -214,6 +217,7 @@ var P=[
 {id:11,c:"Şkaf elementləri",n:"Kontaktor 25 A",m:"3 qütb, 24 V DC bobin",p:24},
 {id:12,c:"Şkaf elementləri",n:"Avtomat açar 3P 16 A",m:"C xarakteristikası, 6 kA",p:18}
 ];
+var IMG={"PLC":"plc.svg","Tezlik çeviriciləri":"tezlik.svg","Sensorlar":"sensor.svg","HMI":"hmi.svg","Şkaf elementləri":"skaf.svg"};
 var $=function(i){return document.getElementById(i)};
 var cat="Hamısı",cart={};
 try{cart=JSON.parse(localStorage.getItem("sorgu")||"{}")||{}}catch(e){cart={}}
@@ -230,7 +234,7 @@ var q=$("q").value.trim().toLowerCase(),s=$("sort").value;
 var L=P.filter(function(x){return(cat==="Hamısı"||x.c===cat)&&(x.n+" "+x.m+" "+x.c).toLowerCase().indexOf(q)>=0});
 if(s==="a")L.sort(function(a,b){return a.p-b.p});if(s==="d")L.sort(function(a,b){return b.p-a.p});
 $("count").textContent=L.length?L.length+" məhsul tapıldı":"Heç nə tapılmadı. Axtarışı və ya kateqoriyanı dəyişin.";
-$("grid").innerHTML=L.map(function(x){return '<article class="card"><span class="note">'+x.c+'</span><h3>'+x.n+'</h3><div class="m">'+x.m+'</div><div class="p"><strong>'+x.p+' ₼</strong><button class="btn sm" data-id="'+x.id+'" type="button">Siyahıya əlavə et</button></div></article>'}).join("");
+$("grid").innerHTML=L.map(function(x){return '<article class="card"><img src="images/'+IMG[x.c]+'" alt="" loading="lazy"><span class="note">'+x.c+'</span><h3>'+x.n+'</h3><div class="m">'+x.m+'</div><div class="p"><strong>'+x.p+' ₼</strong><button class="btn sm" data-id="'+x.id+'" type="button">Siyahıya əlavə et</button></div></article>'}).join("");
 }
 $("grid").onclick=function(e){var id=e.target.getAttribute("data-id");if(id){cart[id]=(cart[id]||0)+1;saveCart();drawCart();flash(e.target)}};
 function flash(b){var t=b.textContent;b.textContent="Əlavə edildi";setTimeout(function(){b.textContent=t},900)}
