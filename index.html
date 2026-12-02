@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avtomatika Sistem — sənaye avtomatikası, məhsullar və xidmətlər</title>
-<meta name="description" content="PLC, tezlik çeviriciləri, sensorlar, HMI panellər. Quraşdırma, sazlama və texniki xidmət.">
+<title>Elektrik Sistem — elektrik məhsulları, montaj və xidmətlər</title>
+<meta name="description" content="Kabel, açar və rozetka, avtomat açarlar, LED işıqlandırma. Elektrik montajı və texniki xidmət.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ section{padding:60px 0;scroll-margin-top:56px}
 #cartBtn b{background:var(--orange);color:#fff;border-radius:10px;padding:0 7px;margin-left:6px}
 /* hero */
 .hero{background:var(--navy);color:#fff;padding:48px 0 64px;position:relative;overflow:hidden;min-height:calc(100vh - 56px);display:flex;align-items:center}
-.bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4;z-index:0}
+.bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;z-index:0}
 .hero .wrap{position:relative;z-index:1;width:100%}
 .hero .wrap{text-align:center}
 .hero .kicker{font:600 15px "IBM Plex Sans",Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#ffb27a;margin:0 0 10px}
@@ -43,6 +43,8 @@ section{padding:60px 0;scroll-margin-top:56px}
 .flow{stroke-dasharray:8 34;animation:flow 2.2s linear infinite}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
 .spin.r{animation-duration:12s;animation-direction:reverse}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18);opacity:.4}}
 @keyframes flow{to{stroke-dashoffset:-84}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sim{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
@@ -108,12 +110,12 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--card);borde
 .it .rm{background:none;border:0;color:var(--orange);cursor:pointer;font:inherit;font-size:13px}
 footer{background:#0b1621;color:#9db4c7;padding:26px 0;font-size:14px}
 @media (max-width:820px){.sim,.calcs,.contact .wrap{grid-template-columns:1fr}.top nav{display:none}.svc div{border-right:0;border-bottom:1px solid var(--line)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#drawer{transition:none}.bgvid{display:none}.flow,.spin{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#drawer{transition:none}.bgvid{display:none}.flow,.spin,.pulse{animation:none}}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap">
-<a class="logo" href="#">Avtomatika Sistem</a>
+<a class="logo" href="#">Elektrik Sistem</a>
 <nav aria-label="Əsas menyu"><a href="#mehsullar">Məhsullar</a><a href="#xidmetler">Xidmətlər</a><a href="#aletler">Hesablayıcılar</a><a href="#elaqe">Əlaqə</a></nav>
 <button class="btn sm" id="cartBtn" type="button" aria-controls="drawer">Sorğu siyahısı<b id="cartN">0</b></button>
 </div></div>
@@ -126,39 +128,32 @@ footer{background:#0b1621;color:#9db4c7;padding:26px 0;font-size:14px}
 <g fill="none" stroke="#2b6cb0" stroke-opacity=".55" stroke-width="2"><use href="#t1"/><use href="#t2"/><use href="#t3"/><use href="#t4"/><use href="#t5"/></g>
 <g class="flow" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round"><use href="#t1"/><use href="#t2"/><use href="#t3"/><use href="#t4"/><use href="#t5"/></g>
 <g fill="#14283c" stroke="#e8590c" stroke-width="3"><circle cx="520" cy="330" r="7"/><circle cx="680" cy="360" r="7"/><circle cx="560" cy="470" r="7"/><circle cx="820" cy="230" r="7"/><circle cx="300" cy="510" r="7"/></g>
-<g class="spin" fill="none" stroke="#8fa3b5" stroke-opacity=".5"><circle cx="120" cy="290" r="50" stroke-width="14" stroke-dasharray="9 9"/><circle cx="120" cy="290" r="38" stroke-width="3"/><circle cx="120" cy="290" r="10" stroke-width="5"/></g>
-<g class="spin r" fill="none" stroke="#8fa3b5" stroke-opacity=".5"><circle cx="1060" cy="330" r="62" stroke-width="16" stroke-dasharray="11 11"/><circle cx="1060" cy="330" r="48" stroke-width="3"/><circle cx="1060" cy="330" r="12" stroke-width="6"/></g>
+<g class="pulse" fill="none" stroke="#ffd43b" stroke-opacity=".5"><circle cx="120" cy="290" r="30" stroke-width="3"/><circle cx="120" cy="290" r="55" stroke-width="2"/></g>
+<path d="M1070 270L1030 345H1062L1046 400L1100 322H1066Z" fill="#ffd43b" fill-opacity=".55"/>
 </svg>
 <video class="bgvid" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="videos/hero.mp4" type="video/mp4"></video>
 <div class="wrap">
-<p class="kicker">Sənaye avtomatikası</p>
-<h1>AVTOMATİKA</h1>
-<p>Avadanlığın təchizatı, idarəetmə şkaflarının yığılması, quraşdırma və sazlama.</p>
+<p class="kicker">Elektrik təchizatı və montaj</p>
+<h1>ELEKTRİK</h1>
+<p>Kabel, açar, avtomat və işıqlandırma məhsulları. Layihələndirmə, montaj və texniki xidmət.</p>
 <div class="row"><a class="btn" href="#mehsullar">Məhsullara bax</a><a class="btn alt" href="#elaqe">Qiymət sorğusu</a></div>
 </div>
 </header>
 
 <main>
-<section id="simulyasiya" style="padding-bottom:0"><div class="wrap sim"><div><h2>İdarəetmə simulyasiyası</h2><p class="note" style="font-size:16px">Nasos və klapanı əllə idarə edin, sonra avto rejimə keçin. Səviyyə 30%-dən aşağı düşəndə nasos işə düşür, 80%-ə çatanda dayanır.</p></div><div class="hmi" aria-label="Çən səviyyəsinin idarə olunması simulyasiyası">
-<h3>Çən səviyyəsinə nəzarət (simulyasiya)</h3>
-<svg viewBox="0 0 320 250" role="img" aria-label="Çən, nasos və klapan">
-<rect x="95" y="20" width="130" height="190" fill="#102635" stroke="#7d9ab1" stroke-width="3"/>
-<rect id="water" x="98" y="120" width="124" height="87" fill="#2b8fd6"/>
-<line x1="95" x2="225" y1="153" y2="153" stroke="#ffd43b" stroke-dasharray="6 4"/><text x="230" y="157" fill="#ffd43b" font-size="11">Aşağı 30%</text>
-<line x1="95" x2="225" y1="58" y2="58" stroke="#ff8a6b" stroke-dasharray="6 4"/><text x="230" y="62" fill="#ff8a6b" font-size="11">Yuxarı 80%</text>
-<text id="lvl" x="160" y="118" text-anchor="middle" fill="#fff" font-size="28" font-weight="600">40%</text>
-<path d="M44 190H95" stroke="#7d9ab1" stroke-width="6"/><path d="M225 195H282" stroke="#7d9ab1" stroke-width="6"/>
-<circle id="pump" cx="40" cy="190" r="20" fill="#3b4a56" stroke="#fff" stroke-width="2"/><text x="40" y="194" text-anchor="middle" fill="#fff" font-size="11">Nasos</text>
-<rect id="valve" x="254" y="179" width="30" height="32" fill="#3b4a56" stroke="#fff" stroke-width="2"/><text x="269" y="228" text-anchor="middle" fill="#fff" font-size="11">Klapan</text>
+<section id="simulyasiya" style="padding-bottom:0"><div class="wrap sim"><div><h2>Yük simulyasiyası</h2><p class="note" style="font-size:16px">Cihazları yandırın və cərəyanın necə artdığına baxın. Cərəyan avtomat açarın həddini (16 A) keçəndə avtomat açar işə düşür və bütün cihazlar sönür.</p></div>
+<div class="hmi" aria-label="Elektrik yükü simulyasiyası"><h3>Şəbəkə 230 V, avtomat açar 16 A (simulyasiya)</h3>
+<svg viewBox="0 0 320 170" role="img" aria-label="Cərəyan göstəricisi">
+<rect x="20" y="22" width="280" height="30" rx="4" fill="#102635" stroke="#7d9ab1" stroke-width="2"/>
+<rect id="ibar" x="22" y="24" width="0" height="26" fill="#2f8f5b"/>
+<line x1="244" x2="244" y1="14" y2="60" stroke="#ff8a6b" stroke-dasharray="5 3" stroke-width="2"/><text x="244" y="10" text-anchor="middle" fill="#ff8a6b" font-size="11">16 A</text>
+<text id="ival" x="160" y="100" text-anchor="middle" fill="#fff" font-size="34" font-weight="600">0,0 A</text>
+<text id="pval" x="160" y="122" text-anchor="middle" fill="#9db4c7" font-size="14">0 Vt</text>
+<rect id="brk" x="115" y="134" width="90" height="26" rx="4" fill="#2f8f5b"/><text id="brkt" x="160" y="152" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">QOŞULUB</text>
 </svg>
-<div class="ctl">
-<button type="button" id="bAuto" aria-pressed="false">Avto rejim</button>
-<button type="button" id="bPump" aria-pressed="false">Nasos</button>
-<button type="button" id="bValve" aria-pressed="false">Klapan</button>
-</div>
-<div id="alarm" role="status"></div>
-</div>
-</div></section>
+<div class="ctl" id="loads"></div>
+<div class="ctl"><button type="button" id="rst">Avtomatı qaldır</button></div>
+<div id="alarm" role="status"></div></div></div></section>
 <section id="mehsullar"><div class="wrap">
 <h2>Məhsullar</h2>
 <p class="note">Qiymətlər nümunədir və sayta yerləşdirməzdən əvvəl öz məlumatlarınızla əvəz edilməlidir.</p>
@@ -173,12 +168,12 @@ footer{background:#0b1621;color:#9db4c7;padding:26px 0;font-size:14px}
 
 <section id="xidmetler" style="padding-top:0"><div class="wrap">
 <h2>Xidmətlər</h2>
-<img class="banner" src="images/pano.svg" alt="İdarəetmə şkafları">
+<img class="banner" src="images/pano.svg" alt="Paylayıcı elektrik şkafı">
 <div class="svc">
-<div><h3>Layihələndirmə</h3><p>Texnoloji prosesə uyğun avtomatlaşdırma həllinin seçilməsi və sxemlərin hazırlanması.</p></div>
-<div><h3>Şkafların yığılması</h3><p>İdarəetmə və paylayıcı şkafların yığılması, markalanması və sınaqdan keçirilməsi.</p></div>
-<div><h3>Quraşdırma və sazlama</h3><p>Sensorların, tezlik çeviricilərinin və PLC proqramının obyektdə işə salınması.</p></div>
-<div><h3>Texniki xidmət</h3><p>Mövcud sistemlərin yoxlanması, nasazlıqların aradan qaldırılması və modernizasiyası.</p></div>
+<div><h3>Layihələndirmə</h3><p>Obyektin yükünə uyğun elektrik təchizatı sxeminin hazırlanması və materialların seçilməsi.</p></div>
+<div><h3>Elektrik montajı</h3><p>Kabel çəkilişi, rozetka və açarların, işıqlandırmanın quraşdırılması.</p></div>
+<div><h3>Paylayıcı şkaflar</h3><p>Avtomat açarlı paylayıcı şkafların yığılması, markalanması və yoxlanması.</p></div>
+<div><h3>Təmir və xidmət</h3><p>Nasazlıqların tapılması, profilaktik yoxlama və köhnə şəbəkələrin yenilənməsi.</p></div>
 </div>
 </div></section>
 
@@ -186,15 +181,15 @@ footer{background:#0b1621;color:#9db4c7;padding:26px 0;font-size:14px}
 <h2>Hesablayıcılar</h2>
 <div class="calcs">
 <div class="calc">
-<h3>4–20 mA siqnalı</h3>
-<div class="two"><div><label for="c1a">Ölçmə həddi (min)</label><input id="c1a" type="number" value="0"></div><div><label for="c1b">Ölçmə həddi (maks)</label><input id="c1b" type="number" value="10"></div></div>
-<label for="c1c">Cərəyan, mA</label><input id="c1c" type="number" step="0.01" value="12">
+<h3>Elektrik enerjisi xərci</h3>
+<div class="two"><div><label for="c1a">Cihazın gücü, kVt</label><input id="c1a" type="number" step="0.01" value="2"></div><div><label for="c1b">Gündə neçə saat</label><input id="c1b" type="number" step="0.1" value="5"></div></div>
+<label for="c1c">Tarif, ₼ / kVt·saat (öz tarifinizi yazın)</label><input id="c1c" type="number" step="0.001" value="0.1">
 <div class="out" aria-live="polite"><strong id="o1"></strong><span id="o1n" class="note"></span></div>
 </div>
 <div class="calc">
-<h3>Mühərrik cərəyanı</h3>
-<div class="two"><div><label for="c2a">Güc, kVt</label><input id="c2a" type="number" step="0.01" value="7.5"></div><div><label for="c2b">Şəbəkə</label><select id="c2b"><option value="3">3 faza, 400 V</option><option value="1">1 faza, 230 V</option></select></div></div>
-<div class="two"><div><label for="c2c">cos φ</label><input id="c2c" type="number" step="0.01" value="0.85"></div><div><label for="c2d">FİƏ (η)</label><input id="c2d" type="number" step="0.01" value="0.9"></div></div>
+<h3>Yük cərəyanı və avtomat açar</h3>
+<div class="two"><div><label for="c2a">Cəm yük gücü, kVt</label><input id="c2a" type="number" step="0.01" value="3.5"></div><div><label for="c2b">Şəbəkə</label><select id="c2b"><option value="1">1 faza, 230 V</option><option value="3">3 faza, 400 V</option></select></div></div>
+<div class="two"><div><label for="c2c">cos φ</label><input id="c2c" type="number" step="0.01" value="0.95"></div><div><label for="c2d">FİƏ (η)</label><input id="c2d" type="number" step="0.01" value="1"></div></div>
 <div class="out" aria-live="polite"><strong id="o2"></strong><span id="o2n" class="note"></span></div>
 </div>
 </div>
@@ -204,7 +199,7 @@ footer{background:#0b1621;color:#9db4c7;padding:26px 0;font-size:14px}
 <div>
 <h2>Əlaqə</h2>
 <p>Məhsul siyahınızı və ya tələbinizi göndərin, mühəndisimiz sizinlə əlaqə saxlasın.</p>
-<p>Ünvan: Bakı, Suvelan qs<br>Telefon: +994 70 526 12 53<br>E-poçt: ruslansefer1982@gmail.com</p>
+<p>Ünvan: Bakı, Suvelan qs<br>Telefon: +994 70 526 12 53<br>E-poçt:ruslansefer1982@gmail.com</p>
 </div>
 <form id="form">
 <label for="fn">Ad</label><input id="fn" required>
@@ -224,25 +219,25 @@ footer{background:#0b1621;color:#9db4c7;padding:26px 0;font-size:14px}
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="send" type="button">Sorğunu göndər</button><button class="btn alt" id="copy" type="button">Kopyala</button><button class="btn alt" id="clr" type="button">Təmizlə</button></div>
 </aside>
 
-<footer><div class="wrap">© <span id="yr"></span> Avtomatika Sistem. Bütün hüquqlar qorunur.</div></footer>
+<footer><div class="wrap">© <span id="yr"></span> Elektrik Sistem. Bütün hüquqlar qorunur.</div></footer>
 
 <script>
 var EMAIL="ruslansefer1982@gmail.com"; // öz e-poçt ünvanınızı bura yazın
 var P=[
-{id:1,c:"PLC",n:"Kompakt PLC",m:"14 giriş / 10 çıxış, 24 V DC, RS-485",p:320},
-{id:2,c:"PLC",n:"Modul PLC",m:"Ethernet, 32 giriş/çıxış, genişlənə bilən",p:780},
-{id:3,c:"Tezlik çeviriciləri",n:"Tezlik çeviricisi 0,75 kVt",m:"1 faza 230 V, vektor idarəetmə",p:190},
-{id:4,c:"Tezlik çeviriciləri",n:"Tezlik çeviricisi 7,5 kVt",m:"3 faza 400 V, Modbus RTU",p:640},
-{id:5,c:"Tezlik çeviriciləri",n:"Tezlik çeviricisi 22 kVt",m:"3 faza 400 V, daxili əyləc modulu",p:1450},
-{id:6,c:"Sensorlar",n:"İnduktiv sensor M18",m:"Aşkarlama məsafəsi 8 mm, PNP, NO",p:35},
-{id:7,c:"Sensorlar",n:"Təzyiq sensoru",m:"0–10 bar, 4–20 mA, paslanmayan polad",p:95},
-{id:8,c:"Sensorlar",n:"Temperatur sensoru Pt100",m:"−50…+400 °C, 3 m kabel",p:28},
-{id:9,c:"Sensorlar",n:"Ultrasəs səviyyə sensoru",m:"0–5 m, 4–20 mA, IP67",p:210},
-{id:10,c:"HMI",n:"HMI toxunma panel 7″",m:"800×480, Ethernet, RS-485",p:410},
-{id:11,c:"Şkaf elementləri",n:"Kontaktor 25 A",m:"3 qütb, 24 V DC bobin",p:24},
-{id:12,c:"Şkaf elementləri",n:"Avtomat açar 3P 16 A",m:"C xarakteristikası, 6 kA",p:18}
+{id:1,c:"Kabel və naqillər",n:"Mis kabel 3×1,5 mm²",m:"İşıqlandırma xətləri üçün, 1 metr",p:1.4},
+{id:2,c:"Kabel və naqillər",n:"Mis kabel 3×2,5 mm²",m:"Rozetka xətləri üçün, 1 metr",p:2.2},
+{id:3,c:"Açarlar və rozetkalar",n:"Torpaqlı rozetka 16 A",m:"230 V, daxili quraşdırma",p:3.5},
+{id:4,c:"Açarlar və rozetkalar",n:"Birdüymeli açar",m:"10 A, daxili quraşdırma",p:3},
+{id:5,c:"Açarlar və rozetkalar",n:"İkidüymeli açar",m:"10 A, daxili quraşdırma",p:4},
+{id:6,c:"Avtomat və şkaflar",n:"Avtomat açar 1P 16 A",m:"C xarakteristikası, 6 kA",p:6},
+{id:7,c:"Avtomat və şkaflar",n:"Avtomat açar 3P 25 A",m:"C xarakteristikası, 6 kA",p:22},
+{id:8,c:"Avtomat və şkaflar",n:"Diferensial qoruyucu 2P 40 A",m:"Sızıntı cərəyanı 30 mA",p:28},
+{id:9,c:"Avtomat və şkaflar",n:"Paylayıcı şkaf 12 modul",m:"Divar üstü, IP40",p:18},
+{id:10,c:"İşıqlandırma",n:"LED lampa 10 Vt",m:"E27, 4000 K, 900 lm",p:2.5},
+{id:11,c:"İşıqlandırma",n:"LED panel 36 Vt",m:"600×600 mm, tavan üçün",p:14},
+{id:12,c:"İşıqlandırma",n:"LED projektor 50 Vt",m:"IP65, küçə üçün",p:19}
 ];
-var IMG={"PLC":"plc.svg","Tezlik çeviriciləri":"tezlik.svg","Sensorlar":"sensor.svg","HMI":"hmi.svg","Şkaf elementləri":"skaf.svg"};
+var IMG={"Kabel və naqillər":"kabel.svg","Açarlar və rozetkalar":"rozetka.svg","Avtomat və şkaflar":"avtomat.svg","İşıqlandırma":"isiq.svg"};
 var $=function(i){return document.getElementById(i)};
 var cat="Hamısı",cart={};
 try{cart=JSON.parse(localStorage.getItem("sorgu")||"{}")||{}}catch(e){cart={}}
@@ -289,33 +284,32 @@ location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Qiymət sorğusu")
 }
 $("send").onclick=function(){openD(false);location.hash="elaqe";$("fn").focus()};
 $("form").onsubmit=function(e){e.preventDefault();mail($("fn").value,$("fp").value,$("fm").value)};
-/* HMI simulation */
-var lv=40,pump=false,valve=false,auto=false;
-function setP(b,v){b.setAttribute("aria-pressed",v)}
-$("bAuto").onclick=function(){auto=!auto;sync()};
-$("bPump").onclick=function(){pump=!pump;sync()};
-$("bValve").onclick=function(){valve=!valve;sync()};
-function sync(){
-setP($("bAuto"),auto);setP($("bPump"),pump);setP($("bValve"),valve);
-$("bPump").disabled=auto;
-$("pump").setAttribute("fill",pump?"#2f8f5b":"#3b4a56");
-$("valve").setAttribute("fill",valve?"#2f8f5b":"#3b4a56");
+/* Yük simulyasiyası */
+var LD=[["İşıqlandırma",300],["Çaydan",2000],["Qızdırıcı",2200],["Kondisioner",1500]],on=[false,false,false,false],trip=false;
+function fa(x){return x.toFixed(1).replace(".",",")}
+function simTotal(){var t=0;on.forEach(function(v,i){if(v)t+=LD[i][1]});return t}
+function simDraw(I,W,bad){
+$("ibar").setAttribute("width",Math.min(276,I/20*276));
+$("ibar").setAttribute("fill",bad?"#c8372d":I>12.8?"#e8890c":"#2f8f5b");
+$("ival").textContent=fa(I)+" A";$("pval").textContent=Math.round(W)+" Vt";
+$("brk").setAttribute("fill",trip?"#c8372d":"#2f8f5b");$("brkt").textContent=trip?"İŞƏ DÜŞÜB":"QOŞULUB";
+Array.prototype.forEach.call($("loads").children,function(b,i){b.setAttribute("aria-pressed",on[i]);b.disabled=trip});
+$("rst").disabled=!trip;
 }
-setInterval(function(){
-if(auto){if(lv<30)pump=true;if(lv>=80)pump=false;sync()}
-if(pump)lv+=.8;if(valve)lv-=.6;lv=Math.max(0,Math.min(100,lv));
-var h=1.87*lv;$("water").setAttribute("y",207-h);$("water").setAttribute("height",h);
-$("lvl").textContent=Math.round(lv)+"%";
-$("alarm").textContent=lv>=95?"Həyəcan: çən dolmaq üzrədir":lv<=5?"Həyəcan: çən boşdur":"";
-},100);
-sync();
+LD.forEach(function(l,i){var b=document.createElement("button");b.type="button";b.textContent=l[0]+" "+l[1]+" Vt";b.setAttribute("aria-pressed","false");
+b.onclick=function(){on[i]=!on[i];var w=simTotal(),c=w/230;
+if(c>16){trip=true;on=[false,false,false,false];$("alarm").textContent="Avtomat açar işə düşdü: "+fa(c)+" A > 16 A";simDraw(c,w,true)}
+else{$("alarm").textContent="";simDraw(c,w,false)}};
+$("loads").appendChild(b)});
+$("rst").onclick=function(){trip=false;on=[false,false,false,false];$("alarm").textContent="";simDraw(0,0,false)};
+simDraw(0,0,false);
 /* calculators */
 function c1(){
-var a=parseFloat($("c1a").value),b=parseFloat($("c1b").value),m=parseFloat($("c1c").value);
-if(isNaN(a)||isNaN(b)||isNaN(m)){$("o1").textContent="—";$("o1n").textContent="Bütün sahələri doldurun.";return}
-var v=a+(m-4)/16*(b-a);
-$("o1").textContent=(Math.round(v*100)/100)+" ("+Math.round((m-4)/16*100)+"%)";
-$("o1n").textContent=m<3.8?"Siqnal 4 mA-dan xeyli aşağıdır: naqil qırıqlığı ola bilər.":m>20.5?"Siqnal 20 mA-dan yuxarıdır: sensoru yoxlayın.":"Xətti şkala: 4 mA = min, 20 mA = maks.";
+var p=parseFloat($("c1a").value),h=parseFloat($("c1b").value),t=parseFloat($("c1c").value);
+if(!(p>=0&&h>=0&&t>=0)){$("o1").textContent="—";$("o1n").textContent="Müsbət dəyərlər daxil edin.";return}
+var k=p*h*30;
+$("o1").textContent=(Math.round(k*t*100)/100)+" ₼ / ay";
+$("o1n").textContent=(Math.round(k*10)/10)+" kVt·saat ayda (30 gün hesabı). Tarifi öz elektrik hesabınızdakı dəyərlə yazın.";
 }
 function c2(){
 var p=parseFloat($("c2a").value),ph=$("c2b").value,cf=parseFloat($("c2c").value),ef=parseFloat($("c2d").value);
@@ -323,7 +317,7 @@ if(!(p>0&&cf>0&&ef>0)){$("o2").textContent="—";$("o2n").textContent="Müsbət 
 var i=ph==="3"?p*1000/(Math.sqrt(3)*400*cf*ef):p*1000/(230*cf*ef);
 var S=[6,10,16,20,25,32,40,50,63,80,100,125,160],r=S.filter(function(x){return x>=i*1.25})[0];
 $("o2").textContent=(Math.round(i*10)/10)+" A";
-$("o2n").textContent="İlkin təxmin"+(r?": avtomat açar təxminən "+r+" A.":".")+" Layihə hesabını əvəz etmir.";
+$("o2n").textContent="İlkin təxmin"+(r?": avtomat açar təxminən "+r+" A.":".")+" Layihə hesabını və elektrikçi yoxlamasını əvəz etmir.";
 }
 ["c1a","c1b","c1c"].forEach(function(i){$(i).oninput=c1});["c2a","c2b","c2c","c2d"].forEach(function(i){$(i).oninput=c2});
 c1();c2();
