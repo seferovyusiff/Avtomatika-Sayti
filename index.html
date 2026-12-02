@@ -34,11 +34,23 @@ section{padding:60px 0;scroll-margin-top:56px}
 #cartBtn{background:#fff;color:var(--navy)}
 #cartBtn b{background:var(--orange);color:#fff;border-radius:10px;padding:0 7px;margin-left:6px}
 /* hero */
-.hero{background:var(--navy);color:#fff;padding:48px 0 64px}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-.hero h1{font-size:clamp(38px,5.4vw,66px);font-weight:700}
-.hero p{color:#c3d0dc;max-width:32em}
-.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero{background:var(--navy);color:#fff;padding:48px 0 64px;position:relative;overflow:hidden;min-height:calc(100vh - 56px);display:flex;align-items:center}
+.bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4;z-index:0}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero .wrap{text-align:center}
+.hero .kicker{font:600 15px "IBM Plex Sans",Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#ffb27a;margin:0 0 10px}
+.bgsvg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.flow{stroke-dasharray:8 34;animation:flow 2.2s linear infinite}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
+.spin.r{animation-duration:12s;animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-84}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(46px,13vw,160px);font-weight:700;letter-spacing:.03em;line-height:1;margin:0}
+.hero h1::after{content:"";display:block;width:120px;height:6px;background:var(--orange);margin:18px auto 0}
+.hero p{color:#c3d0dc;max-width:34em;margin:18px auto 0;font-size:18px}
+.hero p.kicker{max-width:none;font-size:15px;margin:0 0 10px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;justify-content:center}
 .hmi{background:#0c1822;border:2px solid #3b5368;border-radius:8px;padding:14px}
 .hmi h3{font-size:18px;color:#9db4c7;margin:0 0 6px;font-weight:500}
 .hmi svg{width:100%;height:auto;display:block}
@@ -83,7 +95,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--card);borde
 .contact .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:36px}
 .contact p{color:#c3d0dc}
 .contact form label{display:block;font-size:14px;margin:10px 0 4px}
-.contact input,.contact textarea{background:#ffffff;color:#1c2630}
+.contact input,.contact textarea{background:#fff;color:#1c2630}
 /* drawer */
 #drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);color:var(--ink);z-index:40;padding:20px;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-6px 0 24px rgba(0,0,0,.3)}
 #drawer.open{transform:none}
@@ -95,8 +107,8 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--card);borde
 .it .q button{width:28px;height:28px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
 .it .rm{background:none;border:0;color:var(--orange);cursor:pointer;font:inherit;font-size:13px}
 footer{background:#0b1621;color:#9db4c7;padding:26px 0;font-size:14px}
-@media (max-width:820px){.hero .wrap,.calcs,.contact .wrap{grid-template-columns:1fr}.top nav{display:none}.svc div{border-right:0;border-bottom:1px solid var(--line)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#drawer{transition:none}}
+@media (max-width:820px){.sim,.calcs,.contact .wrap{grid-template-columns:1fr}.top nav{display:none}.svc div{border-right:0;border-bottom:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#drawer{transition:none}.bgvid{display:none}.flow,.spin{animation:none}}
 </style>
 </head>
 <body>
@@ -106,13 +118,28 @@ footer{background:#0b1621;color:#9db4c7;padding:26px 0;font-size:14px}
 <button class="btn sm" id="cartBtn" type="button" aria-controls="drawer">Sorğu siyahısı<b id="cartN">0</b></button>
 </div></div>
 
-<header class="hero"><div class="wrap">
-<div>
-<h1>Zavod və binalar üçün avtomatika həlləri</h1>
-<p>Avadanlığın təchizatı, idarəetmə şkaflarının yığılması, quraşdırma və sazlama. Sağdakı panelə toxunun: nasos və klapanı idarə edin, sonra avtomatik rejimə keçin.</p>
+<header class="hero">
+<svg class="bgsvg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><pattern id="g" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+<path id="t1" d="M0 150H260V270H520V330"/><path id="t2" d="M1200 540H900V420H680V360"/><path id="t3" d="M180 700V570H420V470H560"/><path id="t4" d="M1200 120H1000V230H820"/><path id="t5" d="M0 420H140V510H300"/></defs>
+<rect width="1200" height="700" fill="url(#g)"/>
+<g fill="none" stroke="#2b6cb0" stroke-opacity=".55" stroke-width="2"><use href="#t1"/><use href="#t2"/><use href="#t3"/><use href="#t4"/><use href="#t5"/></g>
+<g class="flow" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round"><use href="#t1"/><use href="#t2"/><use href="#t3"/><use href="#t4"/><use href="#t5"/></g>
+<g fill="#14283c" stroke="#e8590c" stroke-width="3"><circle cx="520" cy="330" r="7"/><circle cx="680" cy="360" r="7"/><circle cx="560" cy="470" r="7"/><circle cx="820" cy="230" r="7"/><circle cx="300" cy="510" r="7"/></g>
+<g class="spin" fill="none" stroke="#8fa3b5" stroke-opacity=".5"><circle cx="120" cy="290" r="50" stroke-width="14" stroke-dasharray="9 9"/><circle cx="120" cy="290" r="38" stroke-width="3"/><circle cx="120" cy="290" r="10" stroke-width="5"/></g>
+<g class="spin r" fill="none" stroke="#8fa3b5" stroke-opacity=".5"><circle cx="1060" cy="330" r="62" stroke-width="16" stroke-dasharray="11 11"/><circle cx="1060" cy="330" r="48" stroke-width="3"/><circle cx="1060" cy="330" r="12" stroke-width="6"/></g>
+</svg>
+<video class="bgvid" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="videos/hero.mp4" type="video/mp4"></video>
+<div class="wrap">
+<p class="kicker">Sənaye avtomatikası</p>
+<h1>AVTOMATİKA</h1>
+<p>Avadanlığın təchizatı, idarəetmə şkaflarının yığılması, quraşdırma və sazlama.</p>
 <div class="row"><a class="btn" href="#mehsullar">Məhsullara bax</a><a class="btn alt" href="#elaqe">Qiymət sorğusu</a></div>
 </div>
-<div class="hmi" aria-label="Çən səviyyəsinin idarə olunması simulyasiyası">
+</header>
+
+<main>
+<section id="simulyasiya" style="padding-bottom:0"><div class="wrap sim"><div><h2>İdarəetmə simulyasiyası</h2><p class="note" style="font-size:16px">Nasos və klapanı əllə idarə edin, sonra avto rejimə keçin. Səviyyə 30%-dən aşağı düşəndə nasos işə düşür, 80%-ə çatanda dayanır.</p></div><div class="hmi" aria-label="Çən səviyyəsinin idarə olunması simulyasiyası">
 <h3>Çən səviyyəsinə nəzarət (simulyasiya)</h3>
 <svg viewBox="0 0 320 250" role="img" aria-label="Çən, nasos və klapan">
 <rect x="95" y="20" width="130" height="190" fill="#102635" stroke="#7d9ab1" stroke-width="3"/>
@@ -131,9 +158,7 @@ footer{background:#0b1621;color:#9db4c7;padding:26px 0;font-size:14px}
 </div>
 <div id="alarm" role="status"></div>
 </div>
-</div></header>
-
-<main>
+</div></section>
 <section id="mehsullar"><div class="wrap">
 <h2>Məhsullar</h2>
 <p class="note">Qiymətlər nümunədir və sayta yerləşdirməzdən əvvəl öz məlumatlarınızla əvəz edilməlidir.</p>
@@ -179,7 +204,7 @@ footer{background:#0b1621;color:#9db4c7;padding:26px 0;font-size:14px}
 <div>
 <h2>Əlaqə</h2>
 <p>Məhsul siyahınızı və ya tələbinizi göndərin, mühəndisimiz sizinlə əlaqə saxlasın.</p>
-<p>Ünvan: Bakı, Suvelan qs.<br>Telefon: +994 70 526 12 53<br>E-poçt: ruslansefer1982@gmail.com</p>
+<p>Ünvan: Bakı, (ünvanı bura yazın)<br>Telefon: +994 00 000 00 00<br>E-poçt: info@example.az</p>
 </div>
 <form id="form">
 <label for="fn">Ad</label><input id="fn" required>
@@ -202,7 +227,7 @@ footer{background:#0b1621;color:#9db4c7;padding:26px 0;font-size:14px}
 <footer><div class="wrap">© <span id="yr"></span> Avtomatika Sistem. Bütün hüquqlar qorunur.</div></footer>
 
 <script>
-var EMAIL="ruslansefer1982@gmail.com"; // öz e-poçt ünvanınızı bura yazın
+var EMAIL="info@example.az"; // öz e-poçt ünvanınızı bura yazın
 var P=[
 {id:1,c:"PLC",n:"Kompakt PLC",m:"14 giriş / 10 çıxış, 24 V DC, RS-485",p:320},
 {id:2,c:"PLC",n:"Modul PLC",m:"Ethernet, 32 giriş/çıxış, genişlənə bilən",p:780},
